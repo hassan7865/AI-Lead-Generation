@@ -40,45 +40,44 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[radial-gradient(circle_at_10%_15%,rgba(37,99,235,0.16),transparent_40%),radial-gradient(circle_at_90%_85%,rgba(59,130,246,0.14),transparent_42%),linear-gradient(180deg,#f8fbff_0%,#f8f9fa_55%,#f3f6ff_100%)] text-on-surface">
-      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-blue-300/30 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 bottom-20 h-64 w-64 rounded-full bg-indigo-300/30 blur-3xl" />
-      <nav className="fixed top-0 z-50 w-full border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
+    <div className="relative flex min-h-screen flex-col bg-[#F4F1EA] text-[#181715]">
+      <nav className="fixed top-0 z-50 w-full border-b border-[#D6D0C2] bg-[#F4F1EA]/95 backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
-          <div className="text-xl font-bold tracking-tighter text-slate-900">LeadAgent</div>
+          <div className="flex items-center gap-2.5">
+            <span className="inline-block size-2.5 bg-[#C24124]" aria-hidden />
+            <span className="font-display text-lg font-extrabold tracking-tight text-[#181715]">LeadAgent</span>
+          </div>
           <div className="flex items-center gap-6 text-sm">
-            <Button type="button" variant="ghost" className="hidden h-auto px-2 font-normal text-slate-500 md:inline-flex" asChild>
+            <Button type="button" variant="ghost" className="hidden h-auto px-2 font-normal text-[#57534E] md:inline-flex" asChild>
               <Link href="/support">Support</Link>
             </Button>
-            <Link href="/register" className="font-semibold text-primary">
+            <Link href="/register" className="font-semibold text-[#C24124] hover:underline">
               Sign Up
             </Link>
           </div>
         </div>
       </nav>
       <main className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 pb-12 pt-24 md:px-6">
-        <div className="grid w-full max-w-5xl grid-cols-1 items-center gap-10 lg:grid-cols-2">
+        <div className="grid w-full max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <section className="hidden space-y-5 lg:block">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              <Workflow className="size-3.5" />
-              AI-powered pipeline intelligence
+            <span className="inline-flex items-center gap-2 rounded-sm border border-[#D6D0C2] bg-[#ECE7DC] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#181715]">
+              <Workflow className="size-3.5 text-[#C24124]" />
+              Pipeline Intelligence
             </span>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-slate-900">
+            <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-[#181715]">
               Close more deals with live lead signals.
             </h1>
-            <p className="max-w-md text-slate-600">
+            <p className="max-w-md text-base leading-relaxed text-[#57534E]">
               Track intent, automate scoring, and sync your pipeline from a single workspace built for growth teams.
             </p>
           </section>
 
-          <Card className="relative mx-auto w-full max-w-md overflow-hidden rounded-xl border border-blue-100/80 bg-white/90 shadow-[0px_20px_40px_rgba(25,28,29,0.08)] backdrop-blur">
-            <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-            <div className="absolute -left-20 bottom-0 h-48 w-48 rounded-full bg-blue-100/40 blur-3xl" />
-            <CardHeader className="relative z-10 p-5 md:p-6">
-              <CardTitle className="font-bold tracking-tight">Welcome back</CardTitle>
-              <p className="text-sm text-on-surface-variant">Sign in to continue to your lead workspace.</p>
+          <Card className="mx-auto w-full max-w-md rounded-sm border border-[#D6D0C2] bg-white shadow-none">
+            <CardHeader className="border-b border-[#E5E0D3] p-5 md:p-6">
+              <CardTitle className="font-display text-xl font-bold tracking-tight text-[#181715]">Welcome back</CardTitle>
+              <p className="text-sm text-[#57534E]">Sign in to continue to your lead workspace.</p>
             </CardHeader>
-            <CardContent className="relative z-10 p-5 pt-0 md:p-6 md:pt-0">
+            <CardContent className="p-5 md:p-6">
               <form className="space-y-6" onSubmit={onSubmit}>
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-[11px] font-semibold uppercase tracking-[0.05em] text-on-surface-variant">

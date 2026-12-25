@@ -148,16 +148,16 @@ export default function AutomationPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-4 md:p-8">
       <InlineError message={configError ? parseApiError(configErrObj).message : undefined} />
-      <header className="mb-10">
-        <h2 className="text-3xl font-extrabold tracking-tight text-on-surface">Automation Settings</h2>
-        <p className="mt-2 font-medium text-slate-500">Fine-tune your Ideal Customer Profile and AI discovery engine.</p>
+      <header className="mb-8 border-b border-[#D6D0C2] pb-5">
+        <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#181715]">Automation Settings</h2>
+        <p className="mt-1.5 text-sm font-medium text-[#57534E]">Fine-tune your Ideal Customer Profile and AI discovery engine.</p>
       </header>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
-        <div className="col-span-12 space-y-8 md:col-span-8">
-          <section className="rounded-xl bg-surface-container-lowest p-5 shadow-sm md:p-8">
-            <div className="mb-8 flex items-center gap-3">
-              <div className="rounded-lg bg-primary/10 p-2 text-primary">
+        <div className="col-span-12 space-y-6 md:col-span-8">
+          <section className="rounded-sm border border-[#D6D0C2] bg-white p-5 md:p-8">
+            <div className="mb-6 flex items-center gap-3 border-b border-[#E5E0D3] pb-4">
+              <div className="rounded-sm bg-[#FDE2DB] p-2 text-[#C24124]">
                 <Target className="size-5" aria-hidden />
               </div>
               <h3 className="text-lg font-bold text-on-surface">ICP Definition</h3>
@@ -323,12 +323,12 @@ export default function AutomationPage() {
             </div>
           </section>
 
-          <section className="rounded-xl bg-surface-container-lowest p-5 shadow-sm md:p-8">
-            <div className="mb-8 flex items-center gap-3">
-              <div className="rounded-lg bg-primary/10 p-2 text-primary">
+          <section className="rounded-sm border border-[#D6D0C2] bg-white p-5 md:p-8">
+            <div className="mb-6 flex items-center gap-3 border-b border-[#E5E0D3] pb-4">
+              <div className="rounded-sm bg-[#FDE2DB] p-2 text-[#C24124]">
                 <Network className="size-5" aria-hidden />
               </div>
-              <h3 className="text-lg font-bold text-on-surface">CRM Connection</h3>
+              <h3 className="font-display text-lg font-bold text-[#181715]">CRM Connection</h3>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {[
@@ -340,7 +340,7 @@ export default function AutomationPage() {
                   key={crm.key}
                   type="button"
                   variant="outline"
-                  className="group h-auto min-h-[148px] w-full flex-col gap-4 rounded-xl border-slate-100 p-6 font-normal transition-all hover:border-primary/40 hover:bg-primary/5"
+                  className="group h-auto min-h-[140px] w-full flex-col gap-3 rounded-sm border-[#D6D0C2] bg-[#FAF8F4] p-5 font-normal transition-colors hover:border-[#C24124] hover:bg-[#FFF5F2]"
                   onClick={() =>
                     updateForm((prev) => ({
                       ...prev,
@@ -362,18 +362,18 @@ export default function AutomationPage() {
           </section>
         </div>
 
-        <div className="col-span-12 space-y-8 md:col-span-4">
-          <section className="rounded-xl bg-surface-container-lowest p-6 shadow-sm">
-            <div className="mb-6 flex items-center gap-3">
-              <h3 className="text-sm font-bold text-on-surface">Data Sources</h3>
-              <Info className="size-4 text-slate-400" aria-hidden />
+        <div className="col-span-12 space-y-6 md:col-span-4">
+          <section className="rounded-sm border border-[#D6D0C2] bg-white p-6">
+            <div className="mb-5 flex items-center gap-3 border-b border-[#E5E0D3] pb-3">
+              <h3 className="font-display text-sm font-bold text-[#181715]">Data Sources</h3>
+              <Info className="size-4 text-[#78716C]" aria-hidden />
             </div>
             <div className="space-y-4">
               {SOURCE_ROWS.map((row) => (
-                <div key={row.key} className="flex items-center justify-between py-2">
+                <div key={row.key} className="flex items-center justify-between py-1.5">
                   <div className="flex items-center gap-3">
                     {row.icon}
-                    <span className="text-sm font-semibold text-slate-700">{row.label}</span>
+                    <span className="text-sm font-semibold text-[#181715]">{row.label}</span>
                   </div>
                   <Switch
                     id={`source-${row.key}`}
@@ -388,13 +388,13 @@ export default function AutomationPage() {
             </div>
           </section>
 
-          <section className="rounded-xl bg-surface-container-lowest p-6 shadow-sm">
-            <div className="mb-6 flex items-center gap-3">
-              <h3 className="text-sm font-bold text-on-surface">Sync Schedule</h3>
+          <section className="rounded-sm border border-[#D6D0C2] bg-white p-6">
+            <div className="mb-5 flex items-center gap-3 border-b border-[#E5E0D3] pb-3">
+              <h3 className="font-display text-sm font-bold text-[#181715]">Sync Schedule</h3>
             </div>
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <Label htmlFor="daily-refresh" className="cursor-pointer text-xs font-bold uppercase tracking-tight text-slate-500">
+                <Label htmlFor="daily-refresh" className="cursor-pointer font-mono text-xs font-semibold uppercase tracking-wider text-[#57534E]">
                   Daily Refresh
                 </Label>
                 <Switch
@@ -406,33 +406,33 @@ export default function AutomationPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="refresh-time" className="text-[10px] font-bold uppercase text-slate-400">
+                <Label htmlFor="refresh-time" className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#57534E]">
                   Refresh Time
                 </Label>
                 <div className="relative">
                   <Input
                     id="refresh-time"
-                    className="w-full rounded-lg border-none bg-surface-container-low px-4 py-3 text-sm font-bold focus-visible:ring-2 focus-visible:ring-primary/20"
+                    className="w-full rounded-sm border border-[#D6D0C2] bg-[#FAF8F4] px-3 py-2.5 font-mono text-sm font-bold focus-visible:ring-2 focus-visible:ring-[#C24124]/25"
                     value={currentForm.refresh_time}
                     onChange={(e) => updateForm((prev) => ({ ...prev, refresh_time: e.target.value }))}
                   />
-                  <Clock className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-slate-400" aria-hidden />
+                  <Clock className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#78716C]" aria-hidden />
                 </div>
               </div>
 
-              <div className="rounded-lg border border-primary/10 bg-primary/5 p-4">
-                <p className="text-[11px] font-medium leading-relaxed text-primary-container">
+              <div className="rounded-sm border border-[#F5B7A7] bg-[#FFF5F2] p-4">
+                <p className="text-[11px] font-medium leading-relaxed text-[#9A3119]">
                   AI agents will scan all sources and update your pipeline daily at the scheduled time.
                 </p>
               </div>
             </div>
           </section>
 
-          <div className="pt-4">
+          <div className="pt-2">
             <InlineError message={saveError ?? undefined} className="mb-3" />
             <LoadingButton
               type="button"
-              className="w-full rounded-xl bg-primary-container py-4 text-sm font-bold text-white shadow-xl shadow-primary/20 hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
+              className="w-full rounded-sm bg-[#C24124] py-3.5 text-sm font-bold text-white hover:bg-[#A8351B] active:scale-[0.98]"
               loading={updateConfig.isPending}
               onClick={() => void onSave()}
             >

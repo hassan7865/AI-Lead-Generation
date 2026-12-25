@@ -13,7 +13,7 @@ import { useInsightsSummary } from "@/hooks/use-insights";
 import type { LeadSegmentFilter } from "@/lib/lead-segment";
 import { parseApiError } from "@/lib/api/error";
 import { cn } from "@/lib/utils";
-import { Bot, ChartLine } from "lucide-react";
+import { ArrowUpRight, Bot } from "lucide-react";
 
 const SEGMENTS: { id: LeadSegmentFilter; label: string; className?: string }[] = [
   { id: "all", label: "All Leads" },
@@ -47,14 +47,18 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6 p-4 md:p-6">
+      <div className="space-y-6 p-4 md:p-8">
         <InlineError message={queryError ?? undefined} />
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[#D6D0C2] pb-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tighter text-on-surface md:text-3xl">Leads Pipeline</h1>
-            <p className="mt-1 text-sm text-slate-500">Manage and monitor your high-intent potential customers.</p>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#181715] md:text-3xl">
+              Leads Pipeline
+            </h1>
+            <p className="mt-1 text-sm text-[#57534E]">
+              Manage and monitor your high-intent potential customers.
+            </p>
           </div>
-          <div className="flex w-full gap-2 rounded-xl bg-surface-container-low p-1 md:w-auto">
+          <div className="flex w-full gap-1 rounded-sm border border-[#D6D0C2] bg-[#ECE7DC] p-1 md:w-auto">
             {SEGMENTS.map((s) => (
               <Button
                 key={s.id}
@@ -62,8 +66,10 @@ export default function DashboardPage() {
                 size="sm"
                 variant="ghost"
                 className={cn(
-                  "rounded-lg",
-                  segment === s.id ? "bg-white font-semibold text-primary shadow-sm" : "font-medium text-slate-500",
+                  "rounded-sm px-3 text-xs",
+                  segment === s.id
+                    ? "bg-white font-semibold text-[#C24124] shadow-xs"
+                    : "font-medium text-[#57534E] hover:text-[#181715]",
                   s.className
                 )}
                 onClick={() => setSegment(s.id)}
@@ -73,52 +79,68 @@ export default function DashboardPage() {
             ))}
           </div>
         </div>
+
         <LeadsTable segment={segment} />
+
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="relative overflow-hidden rounded-xl bg-surface-container-low p-6 lg:col-span-8">
-            <div className="relative z-10">
-              <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-slate-500">Pipeline Intelligence</h3>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
-                <div className="space-y-1">
-                  <p className="text-3xl font-extrabold text-on-surface">{alignment}%</p>
-                  <p className="text-xs text-slate-500">Avg. ICP Alignment</p>
-                  <div className="mt-2 h-1 w-full rounded-full bg-slate-200">
-                    <div className="h-full rounded-full bg-green-600" style={{ width: `${alignment}%` }} />
-                  </div>
-                </div>
-                <div className="space-y-1 sm:border-l sm:border-outline-variant/20 sm:pl-6">
-                  <p className="text-3xl font-extrabold text-on-surface">{signalsWeek}</p>
-                  <p className="text-xs text-slate-500">Signals (last 7 days)</p>
-                  <Link
-                    href="/insights#recent-signals"
-                    className="mt-2 inline-block text-[10px] font-bold text-primary underline-offset-2 hover:underline"
-                  >
-                    View signal feed →
-                  </Link>
-                </div>
-                <div className="space-y-1 sm:border-l sm:border-outline-variant/20 sm:pl-6">
-                  <p className="text-3xl font-extrabold text-on-surface">{totalLeads}</p>
-                  <p className="text-xs text-slate-500">Addressable TAM</p>
-                  <p className="mt-2 text-[10px] text-slate-400">Leads in your workspace</p>
+          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6 lg:col-span-8">
+            <div className="mb-5 flex items-center justify-between border-b border-[#E5E0D3] pb-3">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#57534E]">
+                Pipeline Intelligence
+              </h3>
+              <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
+                {qualified} / {totalLeads} QUALIFIED
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+              <div className="space-y-1.5">
+                <p className="font-display text-3xl font-extrabold text-[#181715] tabular-nums">{alignment}%</p>
+                <p className="text-xs font-medium text-[#57534E]">Avg. ICP Alignment</p>
+                <div className="mt-2 h-1.5 w-full bg-[#ECE7DC]">
+                  <div className="h-full bg-[#15803D]" style={{ width: `${alignment}%` }} />
                 </div>
               </div>
-            </div>
-            <div className="pointer-events-none absolute -bottom-4 -right-4 opacity-5">
-              <ChartLine className="size-[120px]" />
+              <div className="space-y-1.5 sm:border-l sm:border-[#E5E0D3] sm:pl-6">
+                <p className="font-display text-3xl font-extrabold text-[#181715] tabular-nums">{signalsWeek}</p>
+                <p className="text-xs font-medium text-[#57534E]">Signals (last 7 days)</p>
+                <Link
+                  href="/insights#recent-signals"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#C24124] underline-offset-4 hover:underline"
+                >
+                  View signal feed
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+              </div>
+              <div className="space-y-1.5 sm:border-l sm:border-[#E5E0D3] sm:pl-6">
+                <p className="font-display text-3xl font-extrabold text-[#181715] tabular-nums">{totalLeads}</p>
+                <p className="text-xs font-medium text-[#57534E]">Addressable TAM</p>
+                <p className="mt-2 text-xs text-[#78716C]">Leads in your workspace</p>
+              </div>
             </div>
           </div>
-          <div className="rounded-xl bg-gradient-to-br from-indigo-900 to-indigo-950 p-6 text-white lg:col-span-4">
-            <div className="mb-6 flex items-start justify-between">
-              <div className="rounded-lg bg-white/10 p-2">
-                <Bot className="size-4" />
+
+          <div className="flex flex-col justify-between rounded-sm border border-[#1C1917] bg-[#1C1917] p-6 text-[#FAF8F4] lg:col-span-4">
+            <div>
+              <div className="mb-5 flex items-center justify-between">
+                <div className="rounded-sm border border-white/15 bg-white/5 p-2 text-[#F5B7A7]">
+                  <Bot className="size-4" />
+                </div>
+                <span className="rounded-sm border border-[#C24124] bg-[#C24124]/20 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#F5B7A7]">
+                  Active Agent
+                </span>
               </div>
-              <span className="rounded bg-white/20 px-2 py-1 text-[10px] font-bold uppercase tracking-widest">Active Agent</span>
+              <h4 className="font-display text-lg font-bold leading-snug text-white">
+                Automated Prospecting Status
+              </h4>
+              <p className="mt-2 text-xs leading-relaxed text-[#D6D0C2]">
+                Latest run: <span className="font-mono text-white">{latestRun?.status ?? "not_started"}</span>. Qualified leads:{" "}
+                <span className="font-mono text-white tabular-nums">{qualified}</span>.
+              </p>
             </div>
-            <h4 className="mb-2 text-lg font-bold leading-tight">Automated Prospecting Status</h4>
-            <p className="mb-6 text-xs text-indigo-200">
-              Latest run: {latestRun?.status ?? "not_started"}. Qualified leads: {qualified}.
-            </p>
-            <Button className="w-full rounded-lg bg-white py-2.5 text-xs font-bold text-indigo-900 hover:bg-indigo-50" asChild>
+            <Button
+              className="mt-6 w-full rounded-sm bg-[#C24124] py-2.5 text-xs font-semibold text-white hover:bg-[#A8351B]"
+              asChild
+            >
               <Link href="/insights">View recommendations</Link>
             </Button>
           </div>

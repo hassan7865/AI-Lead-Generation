@@ -31,7 +31,7 @@ import {
 
 import { cn } from "@/lib/utils";
 
-const PIE_COLORS = ["#004ac6", "#2563eb", "#b4c5ff", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9"];
+const PIE_COLORS = ["#C24124", "#1D4ED8", "#15803D", "#B45309", "#57534E", "#78716C", "#A8A29E", "#D6D0C2"];
 
 const RANGE_OPTIONS = [7, 30, 90] as const;
 
@@ -118,12 +118,12 @@ export default function InsightsPage() {
     <AppShell>
       <div className="space-y-8 p-4 md:p-8">
         <InlineError message={queryError ?? undefined} />
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#D6D0C2] pb-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="text-[0.6875rem] font-bold uppercase tracking-[0.05em] text-secondary">Intelligence Center</span>
-            <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-on-surface">Growth Insights</h2>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#57534E]">Intelligence Center</span>
+            <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#181715]">Growth Insights</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-surface-container-low p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-sm border border-[#D6D0C2] bg-[#ECE7DC] p-1">
             {RANGE_OPTIONS.map((d) => (
               <Button
                 key={d}
@@ -131,8 +131,8 @@ export default function InsightsPage() {
                 size="sm"
                 variant="ghost"
                 className={cn(
-                  "rounded-md px-3 py-1.5 text-xs font-semibold",
-                  rangeDays === d ? "bg-white text-primary shadow-sm" : "text-slate-500"
+                  "rounded-sm px-3 py-1.5 text-xs font-semibold",
+                  rangeDays === d ? "bg-white text-[#C24124] shadow-xs" : "text-[#57534E] hover:text-[#181715]"
                 )}
                 onClick={() => setRangeDays(d)}
               >
@@ -142,86 +142,86 @@ export default function InsightsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-          <div className="rounded-xl bg-surface-container-lowest p-6 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-5">
+          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6">
             <div className="mb-4 flex items-start justify-between">
-              <span className="rounded-lg bg-primary/5 p-2 text-primary">
-                <UsersRound className="size-5" />
+              <span className="rounded-sm border border-[#F5B7A7] bg-[#FDE2DB] p-2 text-[#C24124]">
+                <UsersRound className="size-4" />
               </span>
-              <span className="flex items-center gap-1 rounded bg-green-500/10 px-2 py-0.5 text-[11px] font-bold text-green-600">
+              <span className="flex items-center gap-1 rounded-sm bg-[#DCFCE7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#15803D] tabular-nums">
                 <TrendingUp className="size-3.5" />
                 {fmtPct(summary?.total_leads_change_pct)}
               </span>
             </div>
-            <p className="text-sm font-medium text-secondary">Total Leads</p>
-            <h3 className="mt-1 text-3xl font-extrabold text-on-surface">{totalLeads.toLocaleString()}</h3>
-            <p className="mt-2 text-[10px] font-medium text-slate-400">VS PREVIOUS WEEK</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Total Leads</p>
+            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#181715] tabular-nums">{totalLeads.toLocaleString()}</h3>
+            <p className="mt-2 font-mono text-[10px] font-medium text-[#78716C]">VS PREVIOUS WEEK</p>
           </div>
 
-          <div className="rounded-xl bg-surface-container-lowest p-6 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6">
             <div className="mb-4 flex items-start justify-between">
-              <span className="rounded-lg bg-primary/5 p-2 text-primary">
-                <UsersRound className="size-5" />
+              <span className="rounded-sm border border-[#BFDBFE] bg-[#DBEAFE] p-2 text-[#1D4ED8]">
+                <UsersRound className="size-4" />
               </span>
-              <span className="flex items-center gap-1 rounded bg-green-500/10 px-2 py-0.5 text-[11px] font-bold text-green-600">
+              <span className="flex items-center gap-1 rounded-sm bg-[#DCFCE7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#15803D] tabular-nums">
                 <TrendingUp className="size-3.5" />
                 {fmtPct(summary?.qualified_change_pct)}
               </span>
             </div>
-            <p className="text-sm font-medium text-secondary">Qualified</p>
-            <h3 className="mt-1 text-3xl font-extrabold text-on-surface">{qualified}</h3>
-            <p className="mt-2 text-[10px] font-medium text-slate-400">VS PREVIOUS WEEK</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Qualified</p>
+            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#181715] tabular-nums">{qualified}</h3>
+            <p className="mt-2 font-mono text-[10px] font-medium text-[#78716C]">VS PREVIOUS WEEK</p>
           </div>
 
-          <div className="rounded-xl bg-surface-container-lowest p-6 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6">
             <div className="mb-4 flex items-start justify-between">
-              <span className="rounded-lg bg-orange-500/5 p-2 text-tertiary">
-                <Filter className="size-5" />
+              <span className="rounded-sm border border-[#FDE68A] bg-[#FEF3C7] p-2 text-[#B45309]">
+                <Filter className="size-4" />
               </span>
               <span
-                className={`rounded px-2 py-0.5 text-[11px] font-bold ${
-                  avgLabel === "OPTIMAL" ? "bg-[#D97706]/15 text-[#D97706]" : "bg-slate-100 text-slate-600"
+                className={`rounded-sm px-2 py-0.5 font-mono text-[11px] font-bold ${
+                  avgLabel === "OPTIMAL" ? "bg-[#FEF3C7] text-[#B45309]" : "bg-[#ECE7DC] text-[#57534E]"
                 }`}
               >
                 {avgLabel ?? "—"}
               </span>
             </div>
-            <p className="text-sm font-medium text-secondary">Avg ICP Score</p>
-            <h3 className="mt-1 text-3xl font-extrabold text-on-surface">{Math.round(avgScore)}</h3>
-            <p className="mt-2 text-[10px] font-medium text-slate-400">TARGET &gt; 70</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Avg ICP Score</p>
+            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#181715] tabular-nums">{Math.round(avgScore)}</h3>
+            <p className="mt-2 font-mono text-[10px] font-medium text-[#78716C]">TARGET &gt; 70</p>
           </div>
 
-          <div className="border-l-4 border-primary bg-surface-container-lowest p-6 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+          <div className="rounded-sm border border-[#C24124] bg-[#FFF5F2] p-6">
             <div className="mb-4 flex items-start justify-between">
-              <span className="rounded-lg bg-primary/5 p-2 text-primary">
-                <TrendingUp className="size-5" />
+              <span className="rounded-sm bg-[#C24124] p-2 text-white">
+                <TrendingUp className="size-4" />
               </span>
-              <span className="flex items-center gap-1 rounded bg-green-500/10 px-2 py-0.5 text-[11px] font-bold text-green-600">
+              <span className="flex items-center gap-1 rounded-sm bg-[#DCFCE7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#15803D] tabular-nums">
                 <TrendingUp className="size-3.5" />
                 {fmtPct(summary?.pipeline_change_pct)}
               </span>
             </div>
-            <p className="text-sm font-medium text-secondary">Pipeline Value</p>
-            <h3 className="mt-1 text-3xl font-extrabold text-on-surface">${(pipeline / 1_000_000).toFixed(1)}M</h3>
-            <p className="mt-2 text-[10px] font-medium text-slate-400">QUALIFIED × EST. DEAL</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#9A3119]">Pipeline Value</p>
+            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#181715] tabular-nums">${(pipeline / 1_000_000).toFixed(1)}M</h3>
+            <p className="mt-2 font-mono text-[10px] font-medium text-[#78716C]">QUALIFIED × EST. DEAL</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:gap-8">
-          <div className="col-span-12 rounded-xl bg-surface-container-lowest p-8 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
-            <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+          <div className="col-span-12 rounded-sm border border-[#D6D0C2] bg-white p-6 md:p-8">
+            <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
-                <h4 className="text-lg font-bold tracking-tight">Lead Quality Over Time</h4>
-                <p className="text-sm text-secondary">Daily leads and qualified — last {rangeDays} days (from your database)</p>
+                <h4 className="font-display text-lg font-bold tracking-tight text-[#181715]">Lead Quality Over Time</h4>
+                <p className="text-sm text-[#57534E]">Daily leads and qualified — last {rangeDays} days (from your database)</p>
               </div>
               <div className="flex flex-wrap items-center gap-4 md:gap-6">
                 <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-primary-container" />
-                  <span className="text-xs font-semibold">Total Leads</span>
+                  <span className="h-3 w-3 rounded-sm bg-[#C24124]" />
+                  <span className="text-xs font-semibold text-[#181715]">Total Leads</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-primary-fixed-dim" />
-                  <span className="text-xs font-semibold text-secondary">Qualified</span>
+                  <span className="h-3 w-3 rounded-sm bg-[#1D4ED8]" />
+                  <span className="text-xs font-semibold text-[#57534E]">Qualified</span>
                 </div>
               </div>
             </div>
@@ -231,49 +231,49 @@ export default function InsightsPage() {
                   <ListLoader rows={6} />
                 </div>
               ) : chartData.length === 0 ? (
-                <p className="flex h-full items-center justify-center text-sm text-secondary">No lead data in this range.</p>
+                <p className="flex h-full items-center justify-center text-sm text-[#57534E]">No lead data in this range.</p>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f1f2f3" />
-                    <XAxis dataKey="day" tick={{ fontSize: 10 }} interval="preserveStartEnd" />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E0D3" />
+                    <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#57534E" }} interval="preserveStartEnd" />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: "#57534E" }} />
                     <Tooltip />
-                    <Line type="monotone" dataKey="total" name="Total" stroke="#004ac6" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="qualified" name="Qualified" stroke="#b4c5ff" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="total" name="Total" stroke="#C24124" strokeWidth={2.25} dot={false} />
+                    <Line type="monotone" dataKey="qualified" name="Qualified" stroke="#1D4ED8" strokeWidth={2.25} dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
               )}
             </div>
           </div>
 
-          <div className="rounded-xl bg-surface-container-lowest p-6 shadow-[0_1px_3px_rgba(0,0,0,0.08)] xl:col-span-7 xl:p-8">
-            <div className="mb-8 flex items-center justify-between">
-              <h4 className="text-lg font-bold tracking-tight">Top Signal Sources</h4>
-              <span className="text-xs font-bold text-secondary">Share of signals (%)</span>
+          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6 xl:col-span-7 xl:p-8">
+            <div className="mb-6 flex items-center justify-between border-b border-[#E5E0D3] pb-3">
+              <h4 className="font-display text-lg font-bold tracking-tight text-[#181715]">Top Signal Sources</h4>
+              <span className="font-mono text-xs font-semibold text-[#57534E]">SHARE (%)</span>
             </div>
-            <div className="space-y-6">
+            <div className="space-y-5">
               {sourceEntries.length === 0 ? (
-                <p className="text-sm text-secondary">No signals recorded yet.</p>
+                <p className="text-sm text-[#57534E]">No signals recorded yet.</p>
               ) : (
                 sourceEntries.map(([name, value], idx) => (
                   <div key={name} className="space-y-2">
                     <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-on-surface-variant">
+                      <span className="text-[#44403C]">
                         {name.replace("_", " ").replace(/\b\w/g, (c) => c.toUpperCase())}
                       </span>
-                      <span className="text-on-surface">{value}%</span>
+                      <span className="font-mono text-[#181715] tabular-nums">{value}%</span>
                     </div>
-                    <div className="h-3 w-full overflow-hidden rounded-full bg-surface-container-low">
+                    <div className="h-2.5 w-full overflow-hidden rounded-sm bg-[#ECE7DC]">
                       <div
-                        className={`h-full rounded-full ${
+                        className={`h-full ${
                           idx === 0
-                            ? "bg-primary-container"
+                            ? "bg-[#C24124]"
                             : idx === 1
-                              ? "bg-primary-container/70"
+                              ? "bg-[#1D4ED8]"
                               : idx === 2
-                                ? "bg-primary-container/40"
-                                : "bg-primary-container/20"
+                                ? "bg-[#15803D]"
+                                : "bg-[#78716C]"
                         }`}
                         style={{ width: `${Math.min(100, value)}%` }}
                       />
@@ -284,8 +284,8 @@ export default function InsightsPage() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-surface-container-lowest p-6 shadow-[0_1px_3px_rgba(0,0,0,0.08)] xl:col-span-5 xl:p-8">
-            <h4 className="mb-8 text-lg font-bold tracking-tight">ICP Segment Health</h4>
+          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6 xl:col-span-5 xl:p-8">
+            <h4 className="mb-6 border-b border-[#E5E0D3] pb-3 font-display text-lg font-bold tracking-tight text-[#181715]">ICP Segment Health</h4>
             <div className="flex flex-col items-center">
               <div className="relative mb-8 h-52 w-full min-h-[208px]">
                 {pieData.length === 0 ? (
@@ -352,9 +352,9 @@ export default function InsightsPage() {
                   return (
                     <div
                       key={ev.id}
-                      className="relative flex flex-col gap-3 rounded-lg border border-surface-container bg-surface-container-lowest p-4 shadow-sm transition-transform hover:scale-[1.005] sm:flex-row sm:items-center sm:gap-6"
+                      className="relative flex flex-col gap-3 rounded-sm border border-[#D6D0C2] bg-white p-4 transition-colors hover:border-[#C24124]/50 sm:flex-row sm:items-center sm:gap-6"
                     >
-                      <div className="z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary/10 bg-white shadow-sm">
+                      <div className="z-10 flex h-11 w-11 items-center justify-center rounded-sm border border-[#D6D0C2] bg-[#FAF8F4]">
                         {iconForSignalType(ev.signal_type)}
                       </div>
                       <div className="flex-1">
