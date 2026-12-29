@@ -8,11 +8,11 @@ export function InlineError({ message, className }: { message?: string; classNam
     <div
       role="alert"
       className={cn(
-        "flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700",
+        "flex items-start gap-2 rounded-sm border border-[#F5C2C7] bg-[#FDF2F2] px-3 py-2.5 text-sm text-[#991B1B]",
         className
       )}
     >
-      <AlertCircle className="mt-0.5 size-4 shrink-0" />
+      <AlertCircle className="mt-0.5 size-4 shrink-0 text-[#B91C1C]" />
       <span>{message}</span>
     </div>
   );
@@ -20,6 +20,5 @@ export function InlineError({ message, className }: { message?: string; classNam
 
 export function FieldErrorText({ message, className }: { message?: string; className?: string }) {
   if (!message) return null;
-  return <p className={cn("text-xs font-medium text-red-600", className)}>{message}</p>;
+  return <p className={cn("font-mono text-[11px] font-medium text-[#B91C1B]", className)}>{message}</p>;
 }
-

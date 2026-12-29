@@ -1,16 +1,23 @@
 import Link from "next/link";
+import { PublicPageShell } from "@/components/layouts/public-page-shell";
+import { Button } from "@/components/ui/button";
 
 export default function ForgotPasswordPage() {
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center bg-surface px-6 py-12 text-on-surface">
-      <h1 className="text-2xl font-extrabold tracking-tight">Reset password</h1>
-      <p className="mt-3 text-sm leading-relaxed text-slate-600">
-        Self-service password reset is not enabled for this workspace. Ask your administrator to reset your account or
-        invite you again. If you use SSO, reset through your identity provider.
-      </p>
-      <Link href="/login" className="mt-8 text-sm font-semibold text-primary hover:underline">
-        ← Back to sign in
-      </Link>
-    </div>
+    <PublicPageShell
+      title="Password Reset"
+      subtitle="Workspace access recovery and administrator support."
+    >
+      <div className="space-y-4 text-sm leading-relaxed text-[#292524]">
+        <p>
+          Self-service email password reset is disabled in this environment. Please contact your workspace administrator or sign in via your organization&apos;s SSO provider to regain access.
+        </p>
+        <div className="pt-2">
+          <Button asChild className="rounded-sm bg-[#D9381E] text-white hover:bg-[#B82D16]">
+            <Link href="/login">Return to Sign In</Link>
+          </Button>
+        </div>
+      </div>
+    </PublicPageShell>
   );
 }

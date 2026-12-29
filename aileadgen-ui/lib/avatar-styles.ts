@@ -1,19 +1,17 @@
 import { cn } from "@/lib/utils";
 
-/** Tailwind classes: saturated backgrounds + white text for small avatars. */
+/** Deterministic warm editorial palette for small avatars. */
 const AVATAR_PALETTE = [
-  "bg-indigo-600 text-white",
-  "bg-violet-600 text-white",
-  "bg-fuchsia-600 text-white",
-  "bg-rose-600 text-white",
-  "bg-orange-600 text-white",
-  "bg-amber-600 text-white",
-  "bg-emerald-600 text-white",
-  "bg-teal-600 text-white",
-  "bg-cyan-600 text-white",
-  "bg-sky-600 text-white",
-  "bg-blue-600 text-white",
-  "bg-slate-600 text-white",
+  "bg-[#1C1917] text-[#F7F5F0]",
+  "bg-[#C24124] text-white",
+  "bg-[#9A3412] text-white",
+  "bg-[#0F766E] text-white",
+  "bg-[#166534] text-white",
+  "bg-[#B45309] text-white",
+  "bg-[#44403C] text-[#F7F5F0]",
+  "bg-[#7C2D12] text-white",
+  "bg-[#115E59] text-white",
+  "bg-[#57534E] text-white",
 ] as const;
 
 function fnv1aHash(input: string): number {
@@ -25,9 +23,9 @@ function fnv1aHash(input: string): number {
   return Math.abs(h);
 }
 
-/** Deterministic “random” color from a string (same input → same classes). */
+/** Deterministic editorial color from a string (same input → same classes). */
 export function stringToAvatarClass(key: string): string {
-  if (!key.trim()) return cn("bg-slate-500 text-white");
+  if (!key.trim()) return cn("bg-[#57534E] text-white");
   const idx = fnv1aHash(key.toLowerCase()) % AVATAR_PALETTE.length;
   return AVATAR_PALETTE[idx];
 }

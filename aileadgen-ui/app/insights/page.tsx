@@ -17,10 +17,10 @@ import {
 import { Briefcase, Filter, Network, TrendingUp, UserRoundSearch, UsersRound } from "lucide-react";
 import { parseApiError } from "@/lib/api/error";
 import {
+  Area,
+  AreaChart,
   CartesianGrid,
   Cell,
-  Line,
-  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -31,7 +31,7 @@ import {
 
 import { cn } from "@/lib/utils";
 
-const PIE_COLORS = ["#C24124", "#1D4ED8", "#15803D", "#B45309", "#57534E", "#78716C", "#A8A29E", "#D6D0C2"];
+const PIE_COLORS = ["#D9381E", "#0F766E", "#B45309", "#141312", "#57534E", "#78716C", "#A8A29E", "#D6D3D1"];
 
 const RANGE_OPTIONS = [7, 30, 90] as const;
 
@@ -55,16 +55,16 @@ function formatRelative(iso: string): string {
 
 function heatStyles(heat: string): { tag: string; tagClass: string } {
   const h = heat.toUpperCase();
-  if (h === "HOT") return { tag: "HOT", tagClass: "bg-green-500/15 text-green-700" };
-  if (h === "WARM") return { tag: "WARM", tagClass: "bg-blue-500/15 text-blue-700" };
-  return { tag: "COLD", tagClass: "bg-slate-100 text-slate-600" };
+  if (h === "HOT") return { tag: "HOT", tagClass: "bg-[#FEE2E2] text-[#991B1B]" };
+  if (h === "WARM") return { tag: "WARM", tagClass: "bg-[#FEF3C7] text-[#92400E]" };
+  return { tag: "COLD", tagClass: "bg-[#EFECE4] text-[#57534E]" };
 }
 
 function iconForSignalType(st: string) {
-  if (st === "funding_round") return <TrendingUp className="text-xl text-primary" />;
-  if (st === "hiring_surge") return <Briefcase className="text-xl text-slate-400" />;
-  if (st === "leadership_change") return <UserRoundSearch className="text-xl text-slate-400" />;
-  return <Network className="text-xl text-slate-400" />;
+  if (st === "funding_round") return <TrendingUp className="size-4 text-[#D9381E]" />;
+  if (st === "hiring_surge") return <Briefcase className="size-4 text-[#0F766E]" />;
+  if (st === "leadership_change") return <UserRoundSearch className="size-4 text-[#B45309]" />;
+  return <Network className="size-4 text-[#57534E]" />;
 }
 
 export default function InsightsPage() {
@@ -83,7 +83,7 @@ export default function InsightsPage() {
   if (loadingSummary || loadingSources || loadingIcp || loadingEvents) {
     return (
       <AppShell>
-        <div className="p-8">
+        <div className="p-4 md:p-8">
           <ListLoader rows={10} />
         </div>
       </AppShell>
@@ -111,19 +111,23 @@ export default function InsightsPage() {
   const avgScore = summary?.avg_score ?? 0;
   const pipeline = summary?.pipeline_value ?? 0;
   const avgLabel = summary?.avg_score_label ?? null;
-
   const chartData = quality ?? [];
 
   return (
     <AppShell>
       <div className="space-y-8 p-4 md:p-8">
         <InlineError message={queryError ?? undefined} />
-        <div className="flex flex-col gap-3 border-b border-[#D6D0C2] pb-5 md:flex-row md:items-end md:justify-between">
+
+        <div className="flex flex-col gap-3 border-b border-[#DDD8CE] pb-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#57534E]">Intelligence Center</span>
-            <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#181715]">Growth Insights</h2>
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#141312]">
+              Growth Insights
+            </h1>
+            <p className="mt-1 text-sm text-[#57534E]">
+              Track lead velocity, buying-signal attribution, and ICP segment concentration.
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-1 rounded-sm border border-[#D6D0C2] bg-[#ECE7DC] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-sm border border-[#DDD8CE] bg-[#EFECE4] p-1">
             {RANGE_OPTIONS.map((d) => (
               <Button
                 key={d}
@@ -132,7 +136,7 @@ export default function InsightsPage() {
                 variant="ghost"
                 className={cn(
                   "rounded-sm px-3 py-1.5 text-xs font-semibold",
-                  rangeDays === d ? "bg-white text-[#C24124] shadow-xs" : "text-[#57534E] hover:text-[#181715]"
+                  rangeDays === d ? "bg-white text-[#D9381E]" : "text-[#57534E] hover:text-[#141312]"
                 )}
                 onClick={() => setRangeDays(d)}
               >
@@ -142,115 +146,152 @@ export default function InsightsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-5">
-          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6">
-            <div className="mb-4 flex items-start justify-between">
-              <span className="rounded-sm border border-[#F5B7A7] bg-[#FDE2DB] p-2 text-[#C24124]">
+        {/* Hairline KPI Strip */}
+        <div className="grid grid-cols-1 divide-y divide-[#DDD8CE] overflow-hidden rounded-sm border border-[#DDD8CE] bg-white sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+          <div className="p-6">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="rounded-sm border border-[#DDD8CE] bg-[#F7F5F0] p-1.5 text-[#141312]">
                 <UsersRound className="size-4" />
               </span>
-              <span className="flex items-center gap-1 rounded-sm bg-[#DCFCE7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#15803D] tabular-nums">
-                <TrendingUp className="size-3.5" />
+              <span className="rounded-sm bg-[#DCFCE7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#166534] tabular-nums">
                 {fmtPct(summary?.total_leads_change_pct)}
               </span>
             </div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Total Leads</p>
-            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#181715] tabular-nums">{totalLeads.toLocaleString()}</h3>
-            <p className="mt-2 font-mono text-[10px] font-medium text-[#78716C]">VS PREVIOUS WEEK</p>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">Total Leads</p>
+            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#141312] tabular-nums">
+              {totalLeads.toLocaleString()}
+            </h3>
+            <p className="mt-1 font-mono text-[10px] text-[#78716C]">VS PREVIOUS WEEK</p>
           </div>
 
-          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6">
-            <div className="mb-4 flex items-start justify-between">
-              <span className="rounded-sm border border-[#BFDBFE] bg-[#DBEAFE] p-2 text-[#1D4ED8]">
+          <div className="p-6">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="rounded-sm border border-[#99F6E4] bg-[#F0FDFA] p-1.5 text-[#0F766E]">
                 <UsersRound className="size-4" />
               </span>
-              <span className="flex items-center gap-1 rounded-sm bg-[#DCFCE7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#15803D] tabular-nums">
-                <TrendingUp className="size-3.5" />
+              <span className="rounded-sm bg-[#DCFCE7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#166534] tabular-nums">
                 {fmtPct(summary?.qualified_change_pct)}
               </span>
             </div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Qualified</p>
-            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#181715] tabular-nums">{qualified}</h3>
-            <p className="mt-2 font-mono text-[10px] font-medium text-[#78716C]">VS PREVIOUS WEEK</p>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">Qualified</p>
+            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#141312] tabular-nums">{qualified}</h3>
+            <p className="mt-1 font-mono text-[10px] text-[#78716C]">VS PREVIOUS WEEK</p>
           </div>
 
-          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6">
-            <div className="mb-4 flex items-start justify-between">
-              <span className="rounded-sm border border-[#FDE68A] bg-[#FEF3C7] p-2 text-[#B45309]">
+          <div className="p-6">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="rounded-sm border border-[#FDE68A] bg-[#FEF3C7] p-1.5 text-[#B45309]">
                 <Filter className="size-4" />
               </span>
               <span
-                className={`rounded-sm px-2 py-0.5 font-mono text-[11px] font-bold ${
-                  avgLabel === "OPTIMAL" ? "bg-[#FEF3C7] text-[#B45309]" : "bg-[#ECE7DC] text-[#57534E]"
-                }`}
+                className={cn(
+                  "rounded-sm px-2 py-0.5 font-mono text-[10px] font-bold",
+                  avgLabel === "OPTIMAL" ? "bg-[#FEF3C7] text-[#92400E]" : "bg-[#EFECE4] text-[#57534E]"
+                )}
               >
                 {avgLabel ?? "—"}
               </span>
             </div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Avg ICP Score</p>
-            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#181715] tabular-nums">{Math.round(avgScore)}</h3>
-            <p className="mt-2 font-mono text-[10px] font-medium text-[#78716C]">TARGET &gt; 70</p>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">Avg ICP Score</p>
+            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#141312] tabular-nums">
+              {Math.round(avgScore)}
+            </h3>
+            <p className="mt-1 font-mono text-[10px] text-[#78716C]">TARGET &gt; 70</p>
           </div>
 
-          <div className="rounded-sm border border-[#C24124] bg-[#FFF5F2] p-6">
-            <div className="mb-4 flex items-start justify-between">
-              <span className="rounded-sm bg-[#C24124] p-2 text-white">
+          <div className="bg-[#141312] p-6 text-[#F7F5F0]">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="rounded-sm bg-[#D9381E] p-1.5 text-white">
                 <TrendingUp className="size-4" />
               </span>
-              <span className="flex items-center gap-1 rounded-sm bg-[#DCFCE7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#15803D] tabular-nums">
-                <TrendingUp className="size-3.5" />
+              <span className="rounded-sm bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#99F6E4] tabular-nums">
                 {fmtPct(summary?.pipeline_change_pct)}
               </span>
             </div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#9A3119]">Pipeline Value</p>
-            <h3 className="mt-1 font-display text-3xl font-extrabold text-[#181715] tabular-nums">${(pipeline / 1_000_000).toFixed(1)}M</h3>
-            <p className="mt-2 font-mono text-[10px] font-medium text-[#78716C]">QUALIFIED × EST. DEAL</p>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A8A29E]">
+              Pipeline Value
+            </p>
+            <h3 className="mt-1 font-display text-3xl font-extrabold text-white tabular-nums">
+              ${(pipeline / 1_000_000).toFixed(1)}M
+            </h3>
+            <p className="mt-1 font-mono text-[10px] text-[#78716C]">QUALIFIED × EST. DEAL</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-          <div className="col-span-12 rounded-sm border border-[#D6D0C2] bg-white p-6 md:p-8">
-            <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+          {/* Velocity Area Chart */}
+          <div className="col-span-12 rounded-sm border border-[#DDD8CE] bg-white p-6 md:p-8">
+            <div className="mb-6 flex flex-col gap-3 border-b border-[#EFECE4] pb-4 md:flex-row md:items-start md:justify-between">
               <div>
-                <h4 className="font-display text-lg font-bold tracking-tight text-[#181715]">Lead Quality Over Time</h4>
-                <p className="text-sm text-[#57534E]">Daily leads and qualified — last {rangeDays} days (from your database)</p>
+                <h2 className="font-display text-lg font-bold tracking-tight text-[#141312]">
+                  Lead Quality Over Time
+                </h2>
+                <p className="text-xs text-[#57534E]">
+                  Daily discovered leads vs. qualified dossiers — last {rangeDays} days
+                </p>
               </div>
-              <div className="flex flex-wrap items-center gap-4 md:gap-6">
+              <div className="flex flex-wrap items-center gap-5">
                 <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-sm bg-[#C24124]" />
-                  <span className="text-xs font-semibold text-[#181715]">Total Leads</span>
+                  <span className="size-2.5 rounded-sm bg-[#D9381E]" />
+                  <span className="font-mono text-[11px] font-semibold text-[#141312]">Total Leads</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-sm bg-[#1D4ED8]" />
-                  <span className="text-xs font-semibold text-[#57534E]">Qualified</span>
+                  <span className="size-2.5 rounded-sm bg-[#0F766E]" />
+                  <span className="font-mono text-[11px] font-semibold text-[#57534E]">Qualified</span>
                 </div>
               </div>
             </div>
-            <div className="relative mt-4 h-[280px] w-full">
+            <div className="relative h-[280px] w-full">
               {loadingQuality && quality === undefined ? (
                 <div className="flex h-full items-center justify-center">
                   <ListLoader rows={6} />
                 </div>
               ) : chartData.length === 0 ? (
-                <p className="flex h-full items-center justify-center text-sm text-[#57534E]">No lead data in this range.</p>
+                <p className="flex h-full items-center justify-center text-sm text-[#57534E]">
+                  No lead data recorded in this range.
+                </p>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E0D3" />
-                    <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#57534E" }} interval="preserveStartEnd" />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: "#57534E" }} />
-                    <Tooltip />
-                    <Line type="monotone" dataKey="total" name="Total" stroke="#C24124" strokeWidth={2.25} dot={false} />
-                    <Line type="monotone" dataKey="qualified" name="Qualified" stroke="#1D4ED8" strokeWidth={2.25} dot={false} />
-                  </LineChart>
+                  <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="leadTotalFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#D9381E" stopOpacity={0.18} />
+                        <stop offset="100%" stopColor="#D9381E" stopOpacity={0.01} />
+                      </linearGradient>
+                      <linearGradient id="leadQualFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#0F766E" stopOpacity={0.2} />
+                        <stop offset="100%" stopColor="#0F766E" stopOpacity={0.01} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#EFECE4" vertical={false} />
+                    <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#57534E" }} axisLine={{ stroke: "#DDD8CE" }} tickLine={false} interval="preserveStartEnd" />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: "#57534E" }} axisLine={false} tickLine={false} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#141312",
+                        border: "1px solid #292524",
+                        borderRadius: "2px",
+                        color: "#F7F5F0",
+                        fontSize: "12px",
+                      }}
+                    />
+                    <Area type="monotone" dataKey="total" name="Total Leads" stroke="#D9381E" strokeWidth={2} fill="url(#leadTotalFill)" />
+                    <Area type="monotone" dataKey="qualified" name="Qualified" stroke="#0F766E" strokeWidth={2} fill="url(#leadQualFill)" />
+                  </AreaChart>
                 </ResponsiveContainer>
               )}
             </div>
           </div>
 
-          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6 xl:col-span-7 xl:p-8">
-            <div className="mb-6 flex items-center justify-between border-b border-[#E5E0D3] pb-3">
-              <h4 className="font-display text-lg font-bold tracking-tight text-[#181715]">Top Signal Sources</h4>
-              <span className="font-mono text-xs font-semibold text-[#57534E]">SHARE (%)</span>
+          {/* Signal Sources */}
+          <div className="rounded-sm border border-[#DDD8CE] bg-white p-6 xl:col-span-7 xl:p-8">
+            <div className="mb-6 flex items-center justify-between border-b border-[#EFECE4] pb-3">
+              <h2 className="font-display text-lg font-bold tracking-tight text-[#141312]">
+                Top Signal Sources
+              </h2>
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#57534E]">
+                Share (%)
+              </span>
             </div>
             <div className="space-y-5">
               {sourceEntries.length === 0 ? (
@@ -259,22 +300,23 @@ export default function InsightsPage() {
                 sourceEntries.map(([name, value], idx) => (
                   <div key={name} className="space-y-2">
                     <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-[#44403C]">
+                      <span className="text-[#292524]">
                         {name.replace("_", " ").replace(/\b\w/g, (c) => c.toUpperCase())}
                       </span>
-                      <span className="font-mono text-[#181715] tabular-nums">{value}%</span>
+                      <span className="font-mono text-[#141312] tabular-nums">{value}%</span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-sm bg-[#ECE7DC]">
+                    <div className="h-2 w-full overflow-hidden bg-[#EFECE4]">
                       <div
-                        className={`h-full ${
+                        className={cn(
+                          "h-full",
                           idx === 0
-                            ? "bg-[#C24124]"
+                            ? "bg-[#D9381E]"
                             : idx === 1
-                              ? "bg-[#1D4ED8]"
+                              ? "bg-[#0F766E]"
                               : idx === 2
-                                ? "bg-[#15803D]"
-                                : "bg-[#78716C]"
-                        }`}
+                                ? "bg-[#B45309]"
+                                : "bg-[#57534E]"
+                        )}
                         style={{ width: `${Math.min(100, value)}%` }}
                       />
                     </div>
@@ -284,12 +326,17 @@ export default function InsightsPage() {
             </div>
           </div>
 
-          <div className="rounded-sm border border-[#D6D0C2] bg-white p-6 xl:col-span-5 xl:p-8">
-            <h4 className="mb-6 border-b border-[#E5E0D3] pb-3 font-display text-lg font-bold tracking-tight text-[#181715]">ICP Segment Health</h4>
+          {/* ICP Segment Ring */}
+          <div className="rounded-sm border border-[#DDD8CE] bg-white p-6 xl:col-span-5 xl:p-8">
+            <h2 className="mb-6 border-b border-[#EFECE4] pb-3 font-display text-lg font-bold tracking-tight text-[#141312]">
+              ICP Segment Health
+            </h2>
             <div className="flex flex-col items-center">
-              <div className="relative mb-8 h-52 w-full min-h-[208px]">
+              <div className="relative mb-6 h-52 w-full min-h-[208px]">
                 {pieData.length === 0 ? (
-                  <p className="flex h-full items-center justify-center text-sm text-secondary">No segment data yet.</p>
+                  <p className="flex h-full items-center justify-center text-sm text-[#57534E]">
+                    No segment data yet.
+                  </p>
                 ) : (
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
@@ -299,8 +346,8 @@ export default function InsightsPage() {
                         nameKey="name"
                         cx="50%"
                         cy="50%"
-                        innerRadius={56}
-                        outerRadius={72}
+                        innerRadius={58}
+                        outerRadius={76}
                         paddingAngle={2}
                       >
                         {pieData.map((_, i) => (
@@ -313,20 +360,28 @@ export default function InsightsPage() {
                 )}
                 {pieData.length > 0 && (
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-2xl font-black text-on-surface">{matchAvgPct}%</span>
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-secondary">Match Avg</span>
+                    <span className="font-display text-2xl font-extrabold text-[#141312] tabular-nums">
+                      {matchAvgPct}%
+                    </span>
+                    <span className="font-mono text-[9px] font-semibold uppercase tracking-widest text-[#57534E]">
+                      Match Avg
+                    </span>
                   </div>
                 )}
               </div>
-              <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-4">
+              <div className="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-x-6">
                 {segmentEntries.map(([name, value], idx) => (
-                  <div key={name} className="flex items-center gap-2">
+                  <div key={name} className="flex items-center gap-2 border-b border-[#EFECE4] pb-1.5">
                     <span
-                      className="h-2.5 w-2.5 rounded-full"
+                      className="size-2.5 shrink-0 rounded-sm"
                       style={{ backgroundColor: PIE_COLORS[idx % PIE_COLORS.length] }}
                     />
-                    <span className="text-xs font-semibold">{name.toUpperCase()}</span>
-                    <span className="ml-auto text-xs font-bold text-slate-400">{value}%</span>
+                    <span className="truncate font-mono text-[11px] font-semibold uppercase text-[#292524]">
+                      {name}
+                    </span>
+                    <span className="ml-auto font-mono text-[11px] font-bold text-[#57534E] tabular-nums">
+                      {value}%
+                    </span>
                   </div>
                 ))}
               </div>
@@ -334,57 +389,57 @@ export default function InsightsPage() {
           </div>
         </div>
 
-        <section id="recent-signals" className="mt-8 scroll-mt-24">
-          <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-            <h4 className="text-lg font-extrabold tracking-tight">Recent Signal Events</h4>
-            <span className="text-sm text-secondary">
+        {/* Recent Signal Feed */}
+        <section id="recent-signals" className="scroll-mt-24">
+          <div className="mb-4 flex flex-col gap-2 border-b border-[#DDD8CE] pb-3 md:flex-row md:items-end md:justify-between">
+            <h2 className="font-display text-lg font-extrabold tracking-tight text-[#141312]">
+              Recent Signal Events
+            </h2>
+            <span className="font-mono text-xs text-[#57534E] tabular-nums">
               {summary?.signals_last_7_days ?? 0} signals in the last 7 days
             </span>
           </div>
-          <div className="relative space-y-3">
+          <div className="divide-y divide-[#EFECE4] overflow-hidden rounded-sm border border-[#DDD8CE] bg-white">
             {signalEvents.length === 0 ? (
-              <p className="text-sm text-secondary">No signal events yet.</p>
+              <p className="p-6 text-sm text-[#57534E]">No signal events recorded yet.</p>
             ) : (
-              <>
-                <div className="absolute bottom-4 left-[23px] top-4 w-0.5 bg-surface-container-high" />
-                {signalEvents.map((ev) => {
-                  const { tag, tagClass } = heatStyles(ev.heat);
-                  return (
-                    <div
-                      key={ev.id}
-                      className="relative flex flex-col gap-3 rounded-sm border border-[#D6D0C2] bg-white p-4 transition-colors hover:border-[#C24124]/50 sm:flex-row sm:items-center sm:gap-6"
-                    >
-                      <div className="z-10 flex h-11 w-11 items-center justify-center rounded-sm border border-[#D6D0C2] bg-[#FAF8F4]">
-                        {iconForSignalType(ev.signal_type)}
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-bold">{ev.headline}</p>
-                        <p className="mt-0.5 text-xs text-secondary">{ev.subtitle ?? ev.signal_type.replace("_", " ")}</p>
-                      </div>
-                      <div className="text-left sm:text-right">
-                        <span className="block text-[10px] font-bold text-secondary">{formatRelative(ev.detected_at)}</span>
-                        <span className={`mt-1 inline-block rounded px-2 py-0.5 text-[10px] font-bold ${tagClass}`}>{tag}</span>
-                      </div>
+              signalEvents.map((ev) => {
+                const { tag, tagClass } = heatStyles(ev.heat);
+                return (
+                  <div
+                    key={ev.id}
+                    className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[#FBF9F5] sm:flex-row sm:items-center sm:gap-5"
+                  >
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-[#DDD8CE] bg-[#F7F5F0]">
+                      {iconForSignalType(ev.signal_type)}
                     </div>
-                  );
-                })}
-              </>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-[#141312]">{ev.headline}</p>
+                      <p className="mt-0.5 text-xs text-[#57534E]">
+                        {ev.subtitle ?? ev.signal_type.replace("_", " ")}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
+                      <span className={cn("rounded-sm px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider", tagClass)}>
+                        {tag}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#78716C]">
+                        {formatRelative(ev.detected_at)}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })
             )}
           </div>
         </section>
 
-        <footer className="mt-auto flex flex-col items-start gap-3 border-t border-outline-variant/10 p-6 text-[11px] font-medium text-slate-400 md:flex-row md:items-center md:justify-between md:p-8">
-          <p>© 2026 LeadAgent AI Platform. All rights reserved.</p>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="link" className="h-auto px-2 text-[11px] font-medium text-slate-400" asChild>
-              <Link href="/privacy">Privacy Policy</Link>
-            </Button>
-            <Button variant="link" className="h-auto px-2 text-[11px] font-medium text-slate-400" asChild>
-              <Link href="/terms">Terms of Service</Link>
-            </Button>
-            <Button variant="link" className="h-auto px-2 text-[11px] font-medium text-slate-400" asChild>
-              <Link href="/status">System Status</Link>
-            </Button>
+        <footer className="flex flex-col items-start gap-3 border-t border-[#DDD8CE] pt-6 font-mono text-[11px] text-[#78716C] md:flex-row md:items-center md:justify-between">
+          <p>© 2026 LeadAgent. All rights reserved.</p>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/privacy" className="hover:text-[#141312] hover:underline">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#141312] hover:underline">Terms of Service</Link>
+            <Link href="/status" className="hover:text-[#141312] hover:underline">System Status</Link>
           </div>
         </footer>
       </div>

@@ -1,16 +1,27 @@
-import Link from "next/link";
+import { PublicPageShell } from "@/components/layouts/public-page-shell";
 
 export default function SupportPage() {
   return (
-    <div className="mx-auto min-h-screen max-w-2xl bg-surface px-6 py-12 text-on-surface">
-      <Link href="/login" className="text-sm font-semibold text-primary hover:underline">
-        ← Sign in
-      </Link>
-      <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Support</h1>
-      <p className="mt-4 text-sm leading-relaxed text-slate-600">
-        For product questions or account issues, contact your workspace administrator or email your internal help desk.
-        Enterprise customers should use the channel defined in your agreement.
-      </p>
-    </div>
+    <PublicPageShell
+      title="Support"
+      subtitle="Get help with your LeadAgent workspace, API, or CRM integrations."
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-sm border border-[#DDD8CE] bg-[#FBF9F5] p-5">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">
+            General &amp; Account Help
+          </p>
+          <p className="mt-2 text-sm font-semibold text-[#141312]">support@leadagent.local</p>
+          <p className="mt-1 text-xs text-[#57534E]">Workspace access, billing, and onboarding questions.</p>
+        </div>
+        <div className="rounded-sm border border-[#DDD8CE] bg-[#FBF9F5] p-5">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">
+            Technical &amp; Integrations
+          </p>
+          <p className="mt-2 text-sm font-semibold text-[#141312]">api@leadagent.local</p>
+          <p className="mt-1 text-xs text-[#57534E]">Webhook events, CRM sync rules, and API tokens.</p>
+        </div>
+      </div>
+    </PublicPageShell>
   );
 }

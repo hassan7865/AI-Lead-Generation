@@ -1,32 +1,31 @@
-import Link from "next/link";
+import { PublicPageShell } from "@/components/layouts/public-page-shell";
 
 export default function DocsPage() {
   return (
-    <div className="mx-auto min-h-screen max-w-2xl bg-surface px-6 py-12 text-on-surface">
-      <Link href="/login" className="text-sm font-semibold text-primary hover:underline">
-        ← Sign in
-      </Link>
-      <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Documentation</h1>
-      <ul className="mt-6 list-inside list-disc space-y-2 text-sm text-slate-600">
-        <li>
-          <Link className="font-medium text-primary hover:underline" href="/dashboard">
-            Dashboard
-          </Link>{" "}
-          — manage leads and pipeline actions.
-        </li>
-        <li>
-          <Link className="font-medium text-primary hover:underline" href="/insights">
-            Insights
-          </Link>{" "}
-          — signal and ICP analytics.
-        </li>
-        <li>
-          <Link className="font-medium text-primary hover:underline" href="/automation">
-            Automation
-          </Link>{" "}
-          — ICP and sync settings.
-        </li>
-      </ul>
-    </div>
+    <PublicPageShell
+      title="Documentation"
+      subtitle="Quick reference for LeadAgent pipelines, scoring rules, and integrations."
+    >
+      <div className="space-y-6 text-sm leading-relaxed text-[#292524]">
+        <section className="space-y-2 border-b border-[#EFECE4] pb-5">
+          <h2 className="font-display text-lg font-bold text-[#141312]">Pipeline &amp; Lead Dossiers</h2>
+          <p className="text-[#57534E]">
+            Use the Pipeline Ledger to search, segment by ICP alignment score, inspect buying signals, and qualify or disqualify discovered accounts.
+          </p>
+        </section>
+        <section className="space-y-2 border-b border-[#EFECE4] pb-5">
+          <h2 className="font-display text-lg font-bold text-[#141312]">Growth Insights</h2>
+          <p className="text-[#57534E]">
+            Compare 7, 30, and 90-day lead velocity, review signal source attribution, and monitor your ICP segment match average.
+          </p>
+        </section>
+        <section className="space-y-2">
+          <h2 className="font-display text-lg font-bold text-[#141312]">Automation Blueprint</h2>
+          <p className="text-[#57534E]">
+            Define target industries, headcount caps, geography, and tech stack signals. Enable discovery sources and connect HubSpot, Salesforce, or Pipedrive for automated syncing.
+          </p>
+        </section>
+      </div>
+    </PublicPageShell>
   );
 }

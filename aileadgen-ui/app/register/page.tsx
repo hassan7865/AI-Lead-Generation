@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Activity, ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { apiClient } from "@/lib/api/client";
 import { FieldErrorText, InlineError } from "@/components/shared/inline-error";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LoadingButton } from "@/components/ui/loading-button";
@@ -40,69 +39,137 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#F4F1EA] text-[#181715]">
-      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-[#D6D0C2] bg-[#F4F1EA]/95 backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block size-2.5 bg-[#C24124]" aria-hidden />
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#181715]">LeadAgent</span>
-          </div>
-          <div className="flex items-center gap-8">
-            <div className="hidden items-center gap-2 md:flex">
-              <Button variant="link" className="h-auto px-2 text-sm font-normal text-[#57534E]" asChild>
-                <Link href="/support">Support</Link>
-              </Button>
-              <Button variant="link" className="h-auto px-2 text-sm font-normal text-[#57534E]" asChild>
-                <Link href="/docs">Documentation</Link>
-              </Button>
-            </div>
-            <Link href="/login" className="text-sm font-semibold text-[#C24124] hover:underline">
-              Sign In
-            </Link>
+    <div className="grid min-h-screen grid-cols-1 bg-[#F7F5F0] text-[#141312] lg:grid-cols-12">
+      <aside className="hidden flex-col justify-between bg-[#141312] p-10 text-[#F7F5F0] lg:col-span-6 lg:flex xl:p-14">
+        <div className="flex items-center gap-2.5">
+          <span className="flex size-8 items-center justify-center rounded-sm bg-[#D9381E] text-white">
+            <Activity className="size-4" />
+          </span>
+          <span className="font-display text-xl font-extrabold tracking-tight">LeadAgent</span>
+        </div>
+
+        <div className="max-w-lg space-y-6">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white xl:text-5xl">
+            Curate intelligence for modern B2B teams.
+          </h1>
+          <p className="text-base leading-relaxed text-[#A8A29E]">
+            Launch automated prospecting rules, track buying intent, and sync qualified accounts into your CRM in minutes.
+          </p>
+          <ul className="space-y-3 border-t border-[#292524] pt-6">
+            {[
+              "Automated ICP alignment scoring (0–100)",
+              "Real-time funding, hiring & leadership signals",
+              "Direct CRM sync for HubSpot, Salesforce & Pipedrive",
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-3 text-sm text-[#D6D3D1]">
+                <CheckCircle2 className="size-4 shrink-0 text-[#0F766E]" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-[#292524] pt-6 font-mono text-[11px] text-[#78716C]">
+          <span>© 2026 LeadAgent</span>
+          <div className="flex gap-4">
+            <Link href="/docs" className="hover:text-[#F7F5F0]">Docs</Link>
+            <Link href="/privacy" className="hover:text-[#F7F5F0]">Privacy</Link>
+            <Link href="/support" className="hover:text-[#F7F5F0]">Support</Link>
           </div>
         </div>
-      </nav>
-      <main className="flex flex-grow items-center justify-center px-4 pb-12 pt-24 md:px-6">
-        <div className="grid w-full max-w-5xl items-center gap-12 md:grid-cols-2">
-          <div className="hidden space-y-8 md:flex md:flex-col">
-            <div className="space-y-4">
-              <h1 className="font-display text-[2.75rem] font-extrabold leading-[1.08] tracking-tight text-[#181715]">Curating <span className="text-[#C24124]">Intelligence</span> for the modern B2B ecosystem.</h1>
-              <p className="max-w-md text-base leading-relaxed text-[#57534E]">Join LeadAgent to access premium lead enrichment and intent-based sorting. Our command center is designed for precision, not noise.</p>
-            </div>
+      </aside>
+
+      <main className="flex flex-col items-center justify-center px-6 py-12 lg:col-span-6">
+        <div className="mb-8 flex w-full max-w-md items-center justify-between lg:hidden">
+          <div className="flex items-center gap-2">
+            <span className="flex size-7 items-center justify-center rounded-sm bg-[#D9381E] text-white">
+              <Activity className="size-4" />
+            </span>
+            <span className="font-display text-lg font-extrabold tracking-tight">LeadAgent</span>
           </div>
-          <Card className="rounded-sm border border-[#D6D0C2] bg-white shadow-none">
-            <CardHeader className="border-b border-[#E5E0D3] p-5 md:p-6">
-              <CardTitle className="font-display text-2xl font-bold tracking-tight text-[#181715]">Create Account</CardTitle>
-              <p className="text-sm text-[#57534E]">Enter your professional details to begin curation.</p>
-            </CardHeader>
-            <CardContent className="p-5 md:p-6">
-              <form className="space-y-6" onSubmit={onSubmit}>
-                <div className="space-y-1.5">
-                  <Label htmlFor="name" className="text-[11px] font-bold uppercase tracking-[0.05em] text-on-surface-variant">Full Name</Label>
-                  <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Alex Rivera" />
-                  <FieldErrorText message={fieldErrors.name} />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-[11px] font-bold uppercase tracking-[0.05em] text-on-surface-variant">Work Email</Label>
-                  <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="alex@company.com" />
-                  <FieldErrorText message={fieldErrors.email} />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="password" className="text-[11px] font-bold uppercase tracking-[0.05em] text-on-surface-variant">Password</Label>
-                  <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="••••••••" />
-                  <FieldErrorText message={fieldErrors.password} />
-                </div>
-                <InlineError message={formError ?? undefined} />
-                <LoadingButton type="submit" className="w-full py-4" loading={loading}>
-                  {loading ? "Creating account..." : "Create Account"}
-                </LoadingButton>
-              </form>
-              <p className="mt-8 border-t border-outline-variant/10 pt-8 text-center text-sm text-on-surface-variant">
-                Already have an account?{" "}
-                <Link href="/login" className="font-semibold text-primary hover:underline">Sign In</Link>
-              </p>
-            </CardContent>
-          </Card>
+          <Link href="/login" className="text-sm font-semibold text-[#D9381E]">Sign In</Link>
+        </div>
+
+        <div className="w-full max-w-md rounded-sm border border-[#DDD8CE] bg-white p-7 md:p-9">
+          <div className="mb-6 border-b border-[#EFECE4] pb-5">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#141312]">
+              Create Account
+            </h2>
+            <p className="mt-1 text-sm text-[#57534E]">
+              Enter your details to open your LeadAgent workspace.
+            </p>
+          </div>
+
+          <form className="space-y-5" onSubmit={onSubmit}>
+            <div className="space-y-1.5">
+              <Label htmlFor="name" className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">
+                Full Name
+              </Label>
+              <Input
+                id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                placeholder="Alex Rivera"
+                className="h-10 rounded-sm border-[#DDD8CE] bg-[#FBF9F5]"
+              />
+              <FieldErrorText message={fieldErrors.name} />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">
+                Work Email
+              </Label>
+              <Input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="alex@company.com"
+                className="h-10 rounded-sm border-[#DDD8CE] bg-[#FBF9F5]"
+              />
+              <FieldErrorText message={fieldErrors.email} />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="password" className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">
+                Password
+              </Label>
+              <Input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                placeholder="••••••••"
+                className="h-10 rounded-sm border-[#DDD8CE] bg-[#FBF9F5]"
+              />
+              <FieldErrorText message={fieldErrors.password} />
+            </div>
+
+            <InlineError message={formError ?? undefined} />
+
+            <LoadingButton
+              type="submit"
+              className="h-10 w-full gap-2 rounded-sm bg-[#D9381E] text-sm font-semibold text-white hover:bg-[#B82D16]"
+              loading={loading}
+            >
+              {loading ? "Creating account..." : (
+                <>
+                  <span>Create Account</span>
+                  <ArrowRight className="size-4" />
+                </>
+              )}
+            </LoadingButton>
+          </form>
+
+          <p className="mt-6 border-t border-[#EFECE4] pt-5 text-center text-sm text-[#57534E]">
+            Already have an account?{" "}
+            <Link href="/login" className="font-semibold text-[#D9381E] hover:underline">
+              Sign In
+            </Link>
+          </p>
         </div>
       </main>
     </div>

@@ -2,57 +2,57 @@
 @import "tw-animate-css";
 
 :root {
-  --surface-container-highest: #dcd6c8;
-  --on-secondary-fixed-variant: #1e3a8a;
+  --surface-container-highest: #ddd8ce;
+  --on-secondary-fixed-variant: #44403c;
   --surface-container-lowest: #ffffff;
-  --on-tertiary-fixed: #052e16;
-  --tertiary: #15803d;
-  --primary: #c24124;
-  --outline-variant: #d6d0c2;
-  --on-primary-fixed-variant: #7c2210;
-  --surface-container-high: #e4ded0;
-  --on-tertiary-container: #f0fdf4;
+  --on-tertiary-fixed: #042f2e;
+  --tertiary: #0f766e;
+  --primary: #d9381e;
+  --outline-variant: #ddd8ce;
+  --on-primary-fixed-variant: #7f1d1d;
+  --surface-container-high: #e7e2d7;
+  --on-tertiary-container: #f0fdfa;
   --on-tertiary: #ffffff;
-  --tertiary-container: #166534;
+  --tertiary-container: #115e59;
   --on-primary: #ffffff;
-  --surface-container: #ebe6da;
-  --on-secondary: #ffffff;
-  --on-background: #181715;
-  --primary-fixed-dim: #f5b7a7;
-  --secondary-fixed: #dbeafe;
-  --primary-container: #a8351b;
-  --secondary: #1d4ed8;
-  --tertiary-fixed: #dcfce7;
-  --inverse-on-surface: #f4f1ea;
-  --on-primary-fixed: #451005;
-  --on-tertiary-fixed-variant: #14532d;
+  --surface-container: #efece4;
+  --on-secondary: #141312;
+  --on-background: #141312;
+  --primary-fixed-dim: #fca5a5;
+  --secondary-fixed: #efece4;
+  --primary-container: #b82d16;
+  --secondary: #57534e;
+  --tertiary-fixed: #ccfbf1;
+  --inverse-on-surface: #f7f5f0;
+  --on-primary-fixed: #450a0a;
+  --on-tertiary-fixed-variant: #134e4a;
   --error-container: #fee2e2;
-  --surface-dim: #e5dfd2;
-  --surface-bright: #faf8f4;
-  --on-surface: #181715;
+  --surface-dim: #e7e2d7;
+  --surface-bright: #fbf9f5;
+  --on-surface: #141312;
   --on-error: #ffffff;
-  --on-secondary-fixed: #172554;
-  --inverse-primary: #f5b7a7;
+  --on-secondary-fixed: #141312;
+  --inverse-primary: #fca5a5;
   --outline: #78716c;
-  --on-secondary-container: #1e40af;
-  --surface-tint: #c24124;
+  --on-secondary-container: #44403c;
+  --surface-tint: #d9381e;
   --on-error-container: #991b1b;
-  --background: #f4f1ea;
-  --tertiary-fixed-dim: #bbf7d0;
-  --on-primary-container: #fff5f2;
-  --surface-variant: #e7e2d6;
+  --background: #f7f5f0;
+  --tertiary-fixed-dim: #99f6e4;
+  --on-primary-container: #fff5f3;
+  --surface-variant: #eae5da;
   --on-surface-variant: #57534e;
-  --primary-fixed: #fde2db;
-  --secondary-fixed-dim: #bfdbfe;
-  --secondary-container: #e8e4d9;
+  --primary-fixed: #fee2e2;
+  --secondary-fixed-dim: #d6d3d1;
+  --secondary-container: #efece4;
   --error: #b91c1c;
-  --surface-container-low: #ece7dc;
-  --surface: #f4f1ea;
-  --inverse-surface: #1c1917;
+  --surface-container-low: #efece4;
+  --surface: #f7f5f0;
+  --inverse-surface: #141312;
 
-  --radius: 0.25rem;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.5rem;
+  --radius: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
   --radius-full: 9999px;
 
   /* shadcn compatibility aliases */
@@ -113,7 +113,7 @@
 }
 
 ::selection {
-  background-color: #c24124;
+  background-color: #d9381e;
   color: #ffffff;
 }
 
@@ -124,7 +124,7 @@ body {
   caret-color: var(--primary);
 }
 
-h1, h2, h3, .font-display {
+h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
 }
 
@@ -149,15 +149,11 @@ select:-webkit-autofill {
 }
 
 .table-row-hover:hover {
-  background-color: #faf7f0;
+  background-color: #fbf9f5;
   transition: background-color 0.12s ease;
 }
 
-.table-row-hover:hover .row-actions {
+.table-row-hover:hover .row-actions,
+.table-row-hover:focus-within .row-actions {
   opacity: 1;
-}
-
-.glass-panel {
-  background: rgba(244, 241, 234, 0.92);
-  backdrop-filter: blur(8px);
 }

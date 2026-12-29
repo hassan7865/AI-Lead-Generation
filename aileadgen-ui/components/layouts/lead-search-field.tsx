@@ -12,18 +12,27 @@ export function LeadSearchField({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex min-w-0 flex-1 items-center rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm transition-all focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/20 md:max-w-md",
+        "flex min-w-0 flex-1 items-center rounded-sm border border-[#DDD8CE] bg-white px-3 py-2 transition-colors focus-within:border-[#D9381E] md:max-w-md",
         className
       )}
     >
-      <Search className="mr-2 size-4 shrink-0 text-slate-400" aria-hidden />
+      <Search className="mr-2 size-4 shrink-0 text-[#78716C]" aria-hidden />
       <Input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search leads by company, contact, industry, signal…"
+        placeholder="Search company, contact, industry, or signal…"
         aria-label="Search leads"
-        className="h-auto border-0 bg-transparent p-0 text-sm text-slate-700 shadow-none ring-0 placeholder:text-slate-400 focus-visible:ring-0"
+        className="h-auto border-0 bg-transparent p-0 text-sm text-[#141312] shadow-none ring-0 placeholder:text-[#78716C] focus-visible:ring-0"
       />
+      {query ? (
+        <button
+          type="button"
+          onClick={() => setQuery("")}
+          className="ml-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#78716C] hover:text-[#141312]"
+        >
+          Clear
+        </button>
+      ) : null}
     </div>
   );
 }
